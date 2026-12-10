@@ -43,11 +43,13 @@
     "KI": "Künstliche Intelligenz",
     "OOP": "Objektorientierte Programmierung",
     "API": "Application Programming Interface",
+    "DBMS":"Datenbankmanagmentsystem"
   ),
 )
 
 // --- Kapitel ---------------------------------------------------------------------------
-#include "Content/01-sortierverfahren.typ"
+#include "Content/01-Datenbank-Theorie.typ"
+#include "Content/02-Join.typ"
 
 // --- Literaturverzeichnis ---------------------------------------------------------------
 #literaturverzeichnis(datei: "/Bibliography/literatur.bib")

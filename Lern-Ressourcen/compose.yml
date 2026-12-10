@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: itfm-1-pw
+      MYSQL_DATABASE: STD
+    ports:
+      - "3306:3306"
+    volumes:
+      # Skripte in /docker-entrypoint-initdb.d werden nur beim ersten Start
+      # (leeres Datenverzeichnis) alphabetisch ausgeführt.
+      # Jedes Skript legt seine eigene Datenbank an:
+      #   Beispiel, Anwalt26, Bus, projekteinsaetze
+      - ./Beispiel.sql:/docker-entrypoint-initdb.d/01-Beispiel.sql:ro
+      - ./AnwaltInit.sql:/docker-entrypoint-initdb.d/02-AnwaltInit.sql:ro
+      - ./BusInit.sql:/docker-entrypoint-initdb.d/03-BusInit.sql:ro
+      - ./projekteinsaetzeITFM_2025.sql:/docker-entrypoint-initdb.d/04-projekteinsaetzeITFM_2025.sql:ro
